@@ -221,6 +221,34 @@ body.dialog-open {
   font-weight: 600;
 }
 
+.project-architecture {
+  width: 100%;
+  margin: 14px 0 0;
+  overflow: hidden;
+  border: 1px solid $line;
+  border-radius: 14px;
+  background: #fff;
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    padding: 10px 12px;
+    border-top: 1px solid $line;
+    color: $muted;
+    font-size: 0.78rem;
+    text-align: center;
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
 .dialog-result {
   display: flex;
   align-items: center;
