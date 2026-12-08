@@ -1,7 +1,18 @@
 .project-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 24px;
+
+  &::before {
+    position: absolute;
+    top: 88px;
+    right: 12%;
+    left: 12%;
+    z-index: 0;
+    border-top: 1px dashed #e6a4c7;
+    content: '';
+  }
 }
 
 body.dialog-open {
@@ -14,19 +25,30 @@ body.dialog-open {
   flex-direction: column;
   align-items: flex-start;
   padding: 28px;
-  border: 1px solid $line;
-  border-radius: 20px;
+  border: 1px solid #f0c4dc;
+  border-radius: 24px 24px 24px 8px;
   color: $ink;
-  background: $card;
-  box-shadow: 0 10px 32px rgba(67, 47, 59, 0.035);
+  background: linear-gradient(145deg, #fff 30%, #fff4fa);
+  box-shadow: 0 14px 36px rgba(178, 80, 137, 0.08);
   cursor: pointer;
   text-align: left;
+  position: relative;
+  z-index: 1;
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 
   &:hover, &:focus-visible {
     transform: translateY(-5px);
-    border-color: #d7becb;
-    box-shadow: 0 18px 40px rgba(67, 47, 59, 0.1);
+    border-color: #e48fba;
+    box-shadow: 0 20px 44px rgba(178, 80, 137, 0.16);
+  }
+
+  &::after {
+    position: absolute;
+    top: 19px;
+    right: 24px;
+    color: #e78eb9;
+    content: '✦';
+    font-size: 1.1rem;
   }
 
   &:focus-visible {
@@ -36,7 +58,7 @@ body.dialog-open {
 }
 
 .project-number {
-  color: $main;
+  color: $main-dark;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.13em;
@@ -49,21 +71,21 @@ body.dialog-open {
   align-items: center;
   justify-content: center;
   margin: 22px 0 20px;
-  border-radius: 17px;
-  color: $main-dark;
-  background: $main-soft;
+  border: 1px solid #f4c7df;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg, #ed91bd, #c36aa8);
   font-size: 0.85rem;
   font-weight: 700;
+  box-shadow: 0 0 0 6px #fff3f9, 0 0 0 7px #f4d0e3;
 }
 
 .project-icon-pink {
-  color: #9c526c;
-  background: #fae9ed;
+  background: linear-gradient(145deg, #eab1da, #ae8dc9);
 }
 
 .project-icon-green {
-  color: $green;
-  background: #eaf1ec;
+  background: linear-gradient(145deg, #c4a8df, #8a77b7);
   font-size: 0.72rem;
 }
 
@@ -95,9 +117,10 @@ body.dialog-open {
 
   span {
     padding: 4px 9px;
-    border-radius: 7px;
-    color: #665761;
-    background: #f5f1f3;
+    border: 1px solid #f4d5e5;
+    border-radius: 999px;
+    color: $main-dark;
+    background: #fff5fa;
     font-size: 0.73rem;
     font-weight: 600;
   }
@@ -109,7 +132,7 @@ body.dialog-open {
   justify-content: space-between;
   margin-top: 25px;
   padding-top: 14px;
-  border-top: 1px solid $line;
+  border-top: 1px solid #f2d5e4;
   color: $main;
   font-size: 0.86rem;
   font-weight: 700;
@@ -121,14 +144,14 @@ body.dialog-open {
   max-height: min(84vh, 760px);
   padding: 38px 42px;
   overflow-y: auto;
-  border: 1px solid $line;
-  border-radius: 22px;
+  border: 1px solid #f2c5dc;
+  border-radius: 26px 26px 26px 8px;
   color: $ink;
   background: $card;
   box-shadow: 0 28px 90px rgba(27, 20, 25, 0.25);
 
   &::backdrop {
-    background: rgba(31, 25, 30, 0.56);
+    background: rgba(70, 32, 63, 0.56);
     backdrop-filter: blur(4px);
   }
 
@@ -180,7 +203,8 @@ body.dialog-open {
   border: 0;
   border-radius: 50%;
   color: $muted;
-  background: #f5f1f3;
+
+  background: $main-soft;
   cursor: pointer;
   font-size: 1.5rem;
   line-height: 1;
@@ -233,13 +257,22 @@ body.dialog-open {
 
 @media (max-width: 900px) {
   .project-grid {
-    grid-template-columns: 1fr;
-    max-width: 620px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 800px;
     margin: 0 auto;
+
+    &::before {
+      display: none;
+    }
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+
   .project-card {
     padding: 23px;
   }

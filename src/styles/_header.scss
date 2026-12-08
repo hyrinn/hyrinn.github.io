@@ -3,11 +3,12 @@
   display: flex;
   align-items: center;
   min-height: 100vh;
-  padding: 120px 24px 96px;
+  padding: clamp(56px, 8vh, 104px) 24px clamp(76px, 10vh, 96px);
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 18% 18%, rgba(201, 158, 183, 0.24), transparent 36%),
-    radial-gradient(ellipse at 84% 78%, rgba(224, 206, 214, 0.58), transparent 34%),
+    radial-gradient(ellipse at 14% 20%, rgba(246, 139, 195, 0.3), transparent 38%),
+    radial-gradient(ellipse at 86% 76%, rgba(191, 157, 224, 0.2), transparent 36%),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 222, 239, 0.7), transparent 48%),
     $paper;
 
   .particles-js-canvas-el {
@@ -33,18 +34,24 @@
   .site-title {
     display: block;
     color: $ink;
-    font-size: clamp(3.2rem, 9vw, 6.8rem);
+    font-size: clamp(3.2rem, 7vw, 5.8rem);
     font-weight: 800;
     letter-spacing: -0.075em;
     line-height: 1.18;
   }
 
+  .hero-name {
+    display: block;
+    color: $main;
+    text-shadow: 0 8px 34px rgba(216, 79, 157, 0.16);
+  }
+
   .site-description {
     max-width: 620px;
-    margin: 26px auto 0;
+    margin: 20px auto 0;
     color: $muted;
-    font-size: clamp(1rem, 2vw, 1.2rem);
-    line-height: 1.9;
+    font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+    line-height: 1.75;
     white-space: pre-line;
   }
 }
@@ -64,12 +71,12 @@
   display: flex;
   justify-content: center;
   gap: 12px;
-  margin: 30px 0 26px;
+  margin: 24px 0 18px;
 
   a {
     display: flex;
-    width: 46px;
-    height: 46px;
+    width: 42px;
+    height: 42px;
     align-items: center;
     justify-content: center;
     border: 1px solid $line;
@@ -97,17 +104,18 @@
   gap: 8px;
 
   .link {
-    padding: 8px 16px;
+    padding: 7px 14px;
     border-radius: 999px;
-    color: $muted;
+    color: $main-dark;
     font-size: 0.92rem;
     font-weight: 600;
     text-decoration: none;
+    background: rgba(255, 255, 255, 0.58);
     transition: color 0.2s ease, background 0.2s ease;
 
     &:hover, &:focus-visible {
-      color: $main-dark;
-      background: $main-soft;
+      color: #fff;
+      background: $main;
     }
   }
 }
@@ -142,11 +150,58 @@
 @media (max-width: 550px) {
   #particles-js {
     min-height: 90vh;
-    padding-right: 20px;
-    padding-left: 20px;
+    padding: 80px 20px 88px;
   }
 
   .header .site-title {
-    font-size: clamp(3rem, 14vw, 4.5rem);
+    font-size: clamp(2.7rem, 12vw, 4.3rem);
+  }
+
+  .header .site-description {
+    margin-top: 16px;
+    font-size: 0.96rem;
+  }
+
+  .header-icons {
+    margin: 20px 0 14px;
+  }
+
+  .header-links {
+    gap: 2px;
+
+    .link {
+      padding: 7px 11px;
+      font-size: 0.86rem;
+    }
+  }
+}
+
+@media (max-height: 600px) {
+  #particles-js {
+    min-height: 100vh;
+    padding: 24px 20px 58px;
+  }
+
+  .header .site-title {
+    font-size: clamp(2.5rem, 6.5vw, 4.2rem);
+  }
+
+  .header .site-description {
+    margin-top: 12px;
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+
+  .header-icons {
+    margin: 14px 0 10px;
+  }
+
+  .header-icons a {
+    width: 36px;
+    height: 36px;
+  }
+
+  .header-links .link {
+    padding: 5px 12px;
   }
 }

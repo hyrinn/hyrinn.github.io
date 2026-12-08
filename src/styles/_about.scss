@@ -1,4 +1,5 @@
 .section-heading {
+  position: relative;
   max-width: 720px;
   margin: 0 auto 46px;
   text-align: center;
@@ -14,6 +15,15 @@
     font-weight: 700;
     letter-spacing: -0.055em;
     line-height: 1.35;
+  }
+
+  &::after {
+    display: block;
+    margin-top: 20px;
+    color: $main;
+    content: '✦  ·  ✧  ·  ✦';
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
   }
 }
 
@@ -40,9 +50,9 @@
   margin: 0 auto;
   padding: 38px;
   border: 1px solid $line;
-  border-radius: 22px;
-  background: $card;
-  box-shadow: 0 16px 44px rgba(67, 47, 59, 0.045);
+  border-radius: 26px 26px 26px 8px;
+  background: linear-gradient(120deg, #fff 58%, #fff1f8);
+  box-shadow: 0 18px 48px rgba(179, 84, 139, 0.09);
 
   h3 {
     margin: 0 0 10px;
@@ -69,12 +79,13 @@
   height: 92px;
   align-items: center;
   justify-content: center;
-  border-radius: 28px;
-  color: $main-dark;
-  background: $main-soft;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg, #ec8bbc, #ad70ba);
   font-size: 1.8rem;
   font-weight: 700;
   letter-spacing: -0.06em;
+  box-shadow: 0 10px 24px rgba(216, 79, 157, 0.2);
 }
 
 .about-facts {
@@ -94,15 +105,30 @@
 }
 
 .approach-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
   max-width: 860px;
   margin: 30px auto 0;
 
+  &::before {
+    position: absolute;
+    top: 34px;
+    right: 16%;
+    left: 16%;
+    border-top: 1px dashed #e9a9cb;
+    content: '';
+  }
+
   article {
-    padding-top: 16px;
-    border-top: 1px solid $line;
+    position: relative;
+    z-index: 1;
+    padding: 16px 18px 20px;
+    border: 1px solid $line;
+    border-radius: 18px;
+    background: $paper;
+    text-align: center;
   }
 
   h3 {
@@ -118,15 +144,28 @@
 }
 
 .approach-index {
-  color: $main;
-  font-size: 0.75rem;
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  background: $main;
+  box-shadow: 0 0 0 5px $paper, 0 0 0 6px #f4c3db;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
 }
 
 #experience {
   max-width: none;
-  background: #f5f0f2;
+  background:
+    radial-gradient(ellipse at 9% 12%, rgba(245, 180, 214, 0.24), transparent 28%),
+    radial-gradient(ellipse at 92% 84%, rgba(214, 188, 236, 0.2), transparent 30%),
+    #fff0f8;
+  border-top: 1px solid #f6d8e8;
+  border-bottom: 1px solid #f6d8e8;
 }
 
 #experience > * {
@@ -144,8 +183,7 @@
     top: 8px;
     bottom: 8px;
     left: 164px;
-    width: 1px;
-    background: #d9cbd2;
+    border-left: 1px dashed #df9fc1;
     content: '';
   }
 }
@@ -159,14 +197,13 @@
 
   &::before {
     position: absolute;
-    top: 7px;
-    left: -32px;
-    width: 9px;
-    height: 9px;
-    border: 3px solid #f5f0f2;
-    border-radius: 50%;
+    top: 4px;
+    left: -36px;
+    width: 16px;
+    height: 16px;
     background: $main;
-    box-shadow: 0 0 0 1px $main;
+    clip-path: polygon(50% 0, 62% 35%, 100% 50%, 62% 65%, 50% 100%, 38% 65%, 0 50%, 38% 35%);
+    filter: drop-shadow(0 0 4px rgba(216, 79, 157, 0.38));
     content: '';
   }
 
@@ -200,7 +237,7 @@
 
 .timeline-role {
   margin: 0;
-  color: $main;
+  color: $main-dark;
   font-size: 0.94rem;
   font-weight: 600;
 }
@@ -216,7 +253,14 @@
   gap: 28px;
   margin-top: 58px;
   padding-top: 34px;
-  border-top: 1px solid #ded2d8;
+  border-top: 1px dashed #df9fc1;
+
+  > div {
+    padding: 24px;
+    border: 1px solid #f1cfe0;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.78);
+  }
 
   .eyebrow {
     margin-bottom: 6px;
@@ -273,7 +317,11 @@
 
 
   .timeline-item::before {
-    left: -26px;
+    left: -29px;
+  }
+
+  .approach-grid::before {
+    display: none;
   }
 
   .timeline-date {

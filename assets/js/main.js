@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         },
         color: {
-          value: "#c29bb2"
+          value: "#d84f9d"
         },
         shape: {
           type: "polygon",
@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
         line_linked: {
           enable: true,
           distance: 150,
-          color: "#c29bb2",
+          color: "#d84f9d",
           opacity: 0.4,
           width: 1
         },
