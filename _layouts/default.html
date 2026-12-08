@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
   {% include head.html %}
   <body>
       {% include header.html %}
@@ -9,6 +9,12 @@
       <section id="projects">
         {% include projects.html %}
       </section>
-        {{ content }}
+      <section id="experience">
+        {% include experience.html %}
+      </section>
+      {{ content }}
+      <section id="contact">
+        {% include contact.html %}
+      </section>
       {% include footer.html %}
   </body>

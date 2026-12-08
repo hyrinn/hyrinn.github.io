@@ -1,16 +1,16 @@
 # Site settings
 title: "Hyorin Cho | Portfolio"
-description: "AI, Data and Digital Transformation Portfolio"
+description: "조효린의 데이터·AI·디지털 전환 포트폴리오"
 baseurl: ""
 url: "https://hyrinn.github.io"
 
 # User settings
 username: "Cho Hyorin"
 user_description: >
-  Finding new possibilities in everyday challenges.
-  Exploring Data, AI, and IT to Solve Real-World Problems.
-user_title: "AI & Data Enthusiast"
-email: "hyorin03725@naver.com"
+  데이터와 AI, IT를 활용해 일상과 산업 현장의 문제를 해결합니다.
+  새로운 가능성을 탐색하며 실제로 작동하는 서비스를 만드는 데 관심이 있습니다.
+user_title: "AI · Data · Digital Transformation"
+email: "jo6355545@gmail.com"
 github_username: "hyrinn"
 
 # Google-analytics

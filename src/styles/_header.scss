@@ -1,122 +1,152 @@
 #particles-js {
-  background: $main;
+  position: relative;
   display: flex;
-  vertical-align: bottom;
-  width: 100%;
+  align-items: center;
   min-height: 100vh;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
+  padding: 120px 24px 96px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 18% 18%, rgba(201, 158, 183, 0.24), transparent 36%),
+    radial-gradient(ellipse at 84% 78%, rgba(224, 206, 214, 0.58), transparent 34%),
+    $paper;
+
   .particles-js-canvas-el {
-    width:100% !important;
-    height:100vh !important;
+    position: absolute !important;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
   }
 }
 
 .header {
+  position: relative;
   z-index: 1;
-  text-align: center;
-  color:#FFF;
-  position: absolute;
-  top: 50%;
-  left: 50%;
+  width: 100%;
+  max-width: 1000px;
   margin: 0 auto;
-  -webkit-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
-  .site-title {
-    font-size: 50px;
-    display: block;
-    line-height: 1;
-    color: #FFF;
-    @media only screen and (min-width:$cut){
-      margin: 0;
-      font-size: 100px;
-    }
+  text-align: center;
+
+  h1 {
+    margin: 0;
   }
-  .site-description {
-    font-size: 20px;
+
+  .site-title {
     display: block;
-    line-height: 1;
-    color: #FFF;
-    margin-top: 10px;
-    @media only screen and (min-width:$cut){
-      font-size: 40px;
-    }
+    color: $ink;
+    font-size: clamp(3.2rem, 9vw, 6.8rem);
+    font-weight: 800;
+    letter-spacing: -0.075em;
+    line-height: 1.18;
+  }
+
+  .site-description {
+    max-width: 620px;
+    margin: 26px auto 0;
+    color: $muted;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.9;
+    white-space: pre-line;
   }
 }
 
-.header-links {
-  margin: 10px;
-  .link {
-    color: #FFF;
-    text-decoration: none;
-    font-size: 15px;
-    margin: 10px;
-    @media only screen and (min-width:$cut){
-      font-size: 20px;
-    }
-  }
+.hero-kicker, .eyebrow {
+  color: $main;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.hero-kicker {
+  margin: 0 0 22px;
 }
 
 .header-icons {
   display: flex;
   justify-content: center;
-  text-align: center;
-  .icon {
-    text-align: center;
-    color: #FFF;
-    width: 20px;
-    height: 20px;
-    font-size: 20px;
-    padding: 10px;
-    margin: 5px;
+  gap: 12px;
+  margin: 30px 0 26px;
+
+  a {
+    display: flex;
+    width: 46px;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid $line;
     border-radius: 50%;
-    border: 2px solid #FFF;
-    transition: all .7s;
-    &:hover {
-      color: $main;
-      background: #FFF;
+    color: $main-dark;
+    background: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+
+    &:hover, &:focus-visible {
+      transform: translateY(-3px);
+      background: #fff;
     }
-    &:active {
-      color: $main;
-      background: #FFF;
-    }
-    @media only screen and (min-width:$cut) {
-      width: 35px;
-      height: 35px;
-      font-size: 35px;
+  }
+
+  .icon {
+    font-size: 19px;
+  }
+}
+
+.header-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+
+  .link {
+    padding: 8px 16px;
+    border-radius: 999px;
+    color: $muted;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease, background 0.2s ease;
+
+    &:hover, &:focus-visible {
+      color: $main-dark;
+      background: $main-soft;
     }
   }
 }
 
 .down {
-  color: #FFF;
   position: absolute;
+  z-index: 1;
   bottom: 25px;
-  width: 100%;
-  margin: 0 auto;
+  left: 0;
   display: block;
+  width: 100%;
   text-align: center;
+  color: $main;
   font-size: 30px;
   cursor: pointer;
+
   .icon {
-      position: absolute;
-      -webkit-transform-style: preserve-3d;
-      transform-style: preserve-3d;
-      top: 50%;
-      left: 50%;
-      -webkit-transform: translate(-50%, -50%);
-      transform: translate(-50%, -50%);
-      width: 100px;
-      height: 100px;
-      fill: #fff;
-      -webkit-animation: pulse 1.3s infinite;
-      animation: pulse 1.3s infinite;
-      &:hover {
-        color: $sec;
-      }
-      &:active {
-        color: $sec;
-      }
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    transform: translate(-50%, -50%);
+    animation: pulse 1.3s infinite;
+
+    &:hover, &:active {
+      color: $main-dark;
+    }
+  }
+}
+
+@media (max-width: 550px) {
+  #particles-js {
+    min-height: 90vh;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .header .site-title {
+    font-size: clamp(3rem, 14vw, 4.5rem);
   }
 }
