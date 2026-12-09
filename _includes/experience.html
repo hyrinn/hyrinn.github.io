@@ -33,6 +33,18 @@
     </div>
   </article>
   <article class="timeline-item">
+    <p class="timeline-date">2025.01.13 — 2025.01.17</p>
+    <div>
+      <h3>동아대학교 싱가포르 단기 해외연수</h3>
+      <p class="timeline-role">글로벌 교류 및 산업 현장 방문</p>
+      <ul>
+        <li>난양공대(NTU) 방문 및 컴퓨터공학 전공 현지 학생들과 교류</li>
+        <li>싱가포르 국립대(NUS) 캠퍼스 투어</li>
+        <li>Autodesk 동남아시아 총괄본부 방문 및 해외 취업 특강 수강</li>
+      </ul>
+    </div>
+  </article>
+  <article class="timeline-item">
     <p class="timeline-date">2027.02 졸업 예정</p>
     <div>
       <h3>동아대학교</h3>
@@ -41,17 +53,149 @@
     </div>
   </article>
 </div>
-<div class="recognition">
-  <div>
-    <p class="eyebrow"><i class="fa fa-trophy" aria-hidden="true"></i>AWARDS</p>
-    <h3>수상</h3>
-    <p>지역기업연계 캡스톤디자인 경진대회 2등</p>
-    <p>FairDay 장려상 <span>2026.11.05</span></p>
+<div class="troubleshooting">
+  <div class="section-heading">
+    <p class="eyebrow">FIELD TROUBLESHOOTING</p>
+    <h2>현장 트러블슈팅</h2>
+    <p class="section-intro">르노코리아 Plant Digitalization 현장실습 · Plant Connect Room</p>
   </div>
-  <div>
-    <p class="eyebrow"><i class="fa fa-certificate" aria-hidden="true"></i>CERTIFICATES</p>
-    <h3>자격</h3>
-    <p>리눅스마스터 2급 · SQLD · ERP 회계 2급</p>
-    <p>전산응용건축제도기능사 · HSK 2급</p>
+  <div class="project-grid troubleshooting-grid">
+    <button class="project-card" type="button" data-project-dialog="troubleshooting-displays" aria-haspopup="dialog">
+      <span class="project-number">CASE 01 / DISPLAY</span>
+      <span class="project-icon" aria-hidden="true">GPU</span>
+      <span class="project-title">관제실 모니터 10대 출력 안정화</span>
+      <span class="project-subtitle">Plant Connect Room · 디스플레이 구성</span>
+      <span class="project-summary">USB–HDMI 어댑터에서 반복되던 끊김을 확인하고, 보유 GPU로 10대 화면을 안정적으로 구성했습니다.</span>
+      <span class="project-tags"><span>Quadro P2000</span><span>RTX A400</span><span>Active Adapter</span></span>
+      <span class="project-more">상세 보기 <span aria-hidden="true">↗</span></span>
+    </button>
+    <button class="project-card" type="button" data-project-dialog="troubleshooting-power-switch" aria-haspopup="dialog">
+      <span class="project-number">CASE 02 / WORKSTATION</span>
+      <span class="project-icon project-icon-pink" aria-hidden="true">PWR</span>
+      <span class="project-title">HP 워크스테이션 외부 전원 스위치</span>
+      <span class="project-subtitle">전면 버튼 접점 확인 · 케이블 접속 보완</span>
+      <span class="project-summary">멀티미터로 전면 버튼 접점을 찾고, 케이블의 헐거운 접속부를 보완해 외부 스위치를 연결했습니다.</span>
+      <span class="project-tags"><span>2.0mm Pitch</span><span>Multimeter</span><span>External Switch</span></span>
+      <span class="project-more">상세 보기 <span aria-hidden="true">↗</span></span>
+    </button>
+  </div>
+
+  <dialog class="project-dialog" id="troubleshooting-displays" aria-labelledby="troubleshooting-displays-title">
+    <div class="dialog-top">
+      <p class="eyebrow">FIELD TROUBLESHOOTING · DISPLAY</p>
+      <button class="dialog-close" type="button" aria-label="상세 보기 닫기">×</button>
+    </div>
+    <h3 id="troubleshooting-displays-title">관제실 모니터 10대 출력 안정화</h3>
+    <p class="dialog-lead">르노코리아 Plant Digitalization 현장실습 · Plant Connect Room</p>
+    <p>기존 장비의 출력 포트가 부족해 일부 TV를 USB–HDMI 어댑터로 연결했고, 해당 화면에서 끊김이 반복됐습니다. 타 부서에서 빌린 PC의 반납을 앞두고 보유 장비만으로 모니터 10대를 운영할 수 있도록 출력을 재검토했습니다.</p>
+    <div class="troubleshooting-table-wrap">
+      <table class="troubleshooting-table">
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">수행 내용</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">원인 분석</th>
+            <td>케이블 연결 상태, BIOS 및 장치 관리자의 GPU 인식 여부, 포트별 출력을 순서대로 점검했습니다. USB–HDMI 연결 화면에서 끊김이 반복되는 것을 확인했습니다.</td>
+          </tr>
+          <tr>
+            <th scope="row">사전 검증</th>
+            <td>대여 PC에서 GPU 단독 장착과 2장 동시 장착 시의 출력을 비교하고, 두 GPU를 함께 사용할 때 정상 출력되는 것을 확인했습니다.</td>
+          </tr>
+          <tr>
+            <th scope="row">55인치 TV 8대</th>
+            <td>기존 Quadro P2000에 4포트 RTX A400을 추가해 GPU당 TV 4대를 연결했습니다. Mini DisplayPort–HDMI 변환에는 액티브 어댑터를 적용했습니다.</td>
+          </tr>
+          <tr>
+            <th scope="row">대형 모니터 2대</th>
+            <td>각 모니터를 미니PC의 DP 포트에 직결하고, Intel Graphics Command Center에서 두 모니터를 하나의 화면으로 구성했습니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="dialog-result"><span>결과</span><strong>기존 워크스테이션과 미니PC만으로 10대 화면을 끊김 없이 출력해, 대여 PC 없이 관제실을 운영할 수 있게 했습니다.</strong></div>
+  </dialog>
+
+  <dialog class="project-dialog" id="troubleshooting-power-switch" aria-labelledby="troubleshooting-power-switch-title">
+    <div class="dialog-top">
+      <p class="eyebrow">FIELD TROUBLESHOOTING · WORKSTATION</p>
+      <button class="dialog-close" type="button" aria-label="상세 보기 닫기">×</button>
+    </div>
+    <h3 id="troubleshooting-power-switch-title">HP 워크스테이션 외부 전원 스위치 연결</h3>
+    <p class="dialog-lead">르노코리아 Plant Digitalization 현장실습 · Plant Connect Room</p>
+    <p>HP 워크스테이션을 본체 밖에서 켤 외부 스위치가 필요했지만 바로 연결할 수 있는 배선이 없었습니다. 기존 전면 전원 버튼 배선에서 연결 지점을 찾아야 했고, 해당 단자에 맞는 2.0mm 피치 암형 커넥터 케이블을 구하기 어려워 확보한 케이블로 연결할 방법도 필요했습니다.</p>
+    <h4>연결 지점 확인 및 접속부 맞춤</h4>
+    <ul>
+      <li>멀티미터로 기존 전면 전원 버튼 배선을 확인해 외부 스위치를 연결할 접점을 식별</li>
+      <li>확보한 케이블을 끼웠을 때 접속부가 헐거워, 외측에 테이프를 감아 두께를 보완한 뒤 단자에 끼워 고정</li>
+    </ul>
+    <div class="dialog-result"><span>결과</span><strong>본체 밖에서도 워크스테이션 전원을 켤 수 있도록 구성</strong></div>
+  </dialog>
+</div>
+<div class="recognition">
+  <div class="recognition-group">
+    <div class="section-heading">
+      <p class="eyebrow">AWARDS</p>
+      <h2>수상</h2>
+    </div>
+    <div class="timeline recognition-timeline">
+      <article class="timeline-item">
+        <p class="timeline-date">2026.11.05</p>
+        <div>
+          <h3>FairDay 장려상</h3>
+          <p class="timeline-role">수상</p>
+        </div>
+      </article>
+      <article class="timeline-item">
+        <p class="timeline-date">일자 미기재</p>
+        <div>
+          <h3>지역기업연계 캡스톤디자인 경진대회</h3>
+          <p class="timeline-role">2등</p>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="recognition-group">
+    <div class="section-heading">
+      <p class="eyebrow">CERTIFICATES</p>
+      <h2>자격</h2>
+    </div>
+    <div class="timeline recognition-timeline">
+      <article class="timeline-item">
+        <p class="timeline-date">2026.12.04</p>
+        <div>
+          <h3>SQLD</h3>
+          <p class="timeline-role"><a href="https://www.dataq.or.kr/" target="_blank" rel="noopener noreferrer">한국데이터산업진흥원 (K-DATA)</a></p>
+        </div>
+      </article>
+      <article class="timeline-item">
+        <p class="timeline-date">2026.04.11</p>
+        <div>
+          <h3>HSK 2급</h3>
+          <p class="timeline-role"><a href="https://www.hsk.or.kr/" target="_blank" rel="noopener noreferrer">HSK한국사무국</a></p>
+        </div>
+      </article>
+      <article class="timeline-item">
+        <p class="timeline-date">2026.02.10</p>
+        <div>
+          <h3>ERP 회계 2급</h3>
+          <p class="timeline-role"><a href="https://license.kpc.or.kr/" target="_blank" rel="noopener noreferrer">한국생산성본부 (KPC)</a></p>
+        </div>
+      </article>
+      <article class="timeline-item">
+        <p class="timeline-date">2025.10.03</p>
+        <div>
+          <h3>리눅스마스터 2급</h3>
+          <p class="timeline-role"><a href="https://www.ihd.or.kr/" target="_blank" rel="noopener noreferrer">한국정보통신진흥협회 (KAIT)</a></p>
+        </div>
+      </article>
+      <article class="timeline-item">
+        <p class="timeline-date">2025.07.04</p>
+        <div>
+          <h3>전산응용건축제도기능사</h3>
+          <p class="timeline-role"><a href="https://www.q-net.or.kr/" target="_blank" rel="noopener noreferrer">한국산업인력공단</a></p>
+        </div>
+      </article>
+    </div>
   </div>
 </div>
