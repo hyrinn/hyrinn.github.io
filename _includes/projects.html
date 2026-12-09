@@ -1,6 +1,6 @@
 <div class="section-heading">
   <p class="eyebrow">PROJECT CONSTELLATION</p>
-  <h2>작은 별 세 개, 하나의 방향</h2>
+  <h2>작은 별 네 개, 하나의 방향</h2>
   <p class="section-intro">각 작업을 눌러 문제를 어떻게 풀었는지 살펴보세요.</p>
 </div>
 <div class="project-grid">
@@ -31,6 +31,15 @@
     <span class="project-tags"><span>Looker</span><span>Analytics</span><span>EMS</span></span>
     <span class="project-more">상세 보기 <span aria-hidden="true">↗</span></span>
   </button>
+  <button class="project-card" type="button" data-project-dialog="project-motion-verifier" aria-haspopup="dialog">
+    <span class="project-number">04 / MOTION AI</span>
+    <span class="project-icon project-icon-green" aria-hidden="true">3D</span>
+    <span class="project-title">3D Human Motion Editing</span>
+    <span class="project-subtitle">자연어 기반 모션 적합성 검증 모델</span>
+    <span class="project-summary">자연어 편집 명령에 맞는 3D 인체 모션인지 평가하는 AI Verifier를 학습했습니다.</span>
+    <span class="project-tags"><span>Motion AI</span><span>Python</span><span>PyTorch</span></span>
+    <span class="project-more">상세 보기 <span aria-hidden="true">↗</span></span>
+  </button>
 </div>
 
 <dialog class="project-dialog" id="project-chatbot" aria-labelledby="project-chatbot-title">
@@ -58,7 +67,14 @@
   </figure>
 
   <div class="dialog-result"><span>성과</span><strong>Context Precision 0.64 → 0.84</strong></div>
-  <p class="dialog-stack"><strong>키워드</strong> RAG · LLM · BM25 · Reranker · RAGAS</p>
+  <h4>키워드</h4>
+  <ul class="dialog-tech-stack" aria-label="키워드">
+    <li><i class="fa fa-search" aria-hidden="true"></i><span>RAG</span></li>
+    <li><i class="fa fa-comments" aria-hidden="true"></i><span>LLM</span></li>
+    <li><i class="fa fa-list-ol" aria-hidden="true"></i><span>BM25</span></li>
+    <li><i class="fa fa-sort" aria-hidden="true"></i><span>Reranker</span></li>
+    <li><i class="fa fa-check-circle" aria-hidden="true"></i><span>RAGAS</span></li>
+  </ul>
 </dialog>
 <dialog class="project-dialog" id="project-meterocr" aria-labelledby="project-meterocr-title">
   <div class="dialog-top">
@@ -75,7 +91,14 @@
     <li>SQLite에 검침 데이터를 저장하고 관리자 사진 검토·값 보정 기능 구성</li>
     <li>수기 검침과 자동 검침의 As-Is / To-Be 아키텍처 설계</li>
   </ul>
-  <p class="dialog-stack"><strong>키워드</strong> Android · Kotlin · CameraX · ML Kit · SQLite</p>
+  <h4>키워드</h4>
+  <ul class="dialog-tech-stack" aria-label="키워드">
+    <li><i class="fa fa-android" aria-hidden="true"></i><span>Android</span></li>
+    <li><i class="fa fa-code" aria-hidden="true"></i><span>Kotlin</span></li>
+    <li><i class="fa fa-camera" aria-hidden="true"></i><span>CameraX</span></li>
+    <li><i class="fa fa-eye" aria-hidden="true"></i><span>ML Kit</span></li>
+    <li><i class="fa fa-database" aria-hidden="true"></i><span>SQLite</span></li>
+  </ul>
 </dialog>
 
 <dialog class="project-dialog" id="project-energy" aria-labelledby="project-energy-title">
@@ -92,5 +115,48 @@
     <li>Table Calculation을 활용해 비교 지표와 평균 지표 구성</li>
     <li>EMS와 Looker 사이의 데이터 집계 기준 차이를 분석</li>
   </ul>
-  <p class="dialog-stack"><strong>키워드</strong> Looker · Data Visualization · Energy Analytics · EMS</p>
+  <h4>키워드</h4>
+  <ul class="dialog-tech-stack" aria-label="키워드">
+    <li><i class="fa fa-bar-chart" aria-hidden="true"></i><span>Looker</span></li>
+    <li><i class="fa fa-line-chart" aria-hidden="true"></i><span>Data Visualization</span></li>
+    <li><i class="fa fa-area-chart" aria-hidden="true"></i><span>Energy Analytics</span></li>
+    <li><i class="fa fa-bolt" aria-hidden="true"></i><span>EMS</span></li>
+  </ul>
+</dialog>
+
+<dialog class="project-dialog" id="project-motion-verifier" aria-labelledby="project-motion-verifier-title">
+  <div class="dialog-top">
+    <p class="eyebrow">PROJECT 04 · MOTION AI</p>
+    <button class="dialog-close" type="button" aria-label="상세 보기 닫기">×</button>
+  </div>
+  <h3 id="project-motion-verifier-title">자연어 기반 3D Human Motion Editing 및 AI Verifier 학습</h3>
+  <p class="dialog-lead">Shenzhen University International Program</p>
+  <p>자연어 편집 명령을 기반으로 3D 인체 모션을 분석하고, 생성된 움직임이 사용자의 요구사항에 부합하는지 평가하는 AI 모델 학습 프로젝트입니다.</p>
+  <h4>주요 프로젝트 수행 내용</h4>
+  <ul>
+    <li>GSPretrained-base 사전학습 모델을 활용한 T5 Encoder 기반 AI Verifier 학습 실습</li>
+    <li>원본 모션, 자연어 편집 명령, 목표 모션으로 구성된 Annotation 데이터 활용</li>
+    <li>목표 모션과 AI 생성 모션을 비교해 Good/Bad Motion 데이터 분류</li>
+    <li>OpenCV 및 MSE 기반 모션 품질 평가 방식 활용</li>
+    <li>제공된 PyTorch 기반 학습 코드를 활용한 AI 모델 Fine-tuning 수행</li>
+    <li>중국 및 싱가포르 학생들과 다국적 팀 프로젝트 및 글로벌 협업</li>
+  </ul>
+  <h4>Motion Classification System</h4>
+  <figure class="project-architecture">
+    <img
+      src="/assets/img/Motion_classification_system.png"
+      alt="3D 인체 모션 분류 시스템"
+      loading="lazy"
+    >
+  </figure>
+  <h4>키워드</h4>
+  <ul class="dialog-tech-stack" aria-label="키워드">
+    <li><i class="devicon-python-plain" aria-hidden="true"></i><span>Python</span></li>
+    <li><i class="fa fa-cogs" aria-hidden="true"></i><span>PyTorch</span></li>
+    <li><i class="fa fa-exchange" aria-hidden="true"></i><span>Hugging Face Transformers</span></li>
+    <li><i class="fa fa-language" aria-hidden="true"></i><span>T5 Encoder</span></li>
+    <li><i class="fa fa-calculator" aria-hidden="true"></i><span>NumPy</span></li>
+    <li><i class="fa fa-eye" aria-hidden="true"></i><span>OpenCV</span></li>
+    <li><i class="fa fa-bar-chart" aria-hidden="true"></i><span>Matplotlib</span></li>
+  </ul>
 </dialog>

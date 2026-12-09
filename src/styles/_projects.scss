@@ -249,6 +249,34 @@ body.dialog-open {
   }
 }
 
+.dialog-tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 8px 11px;
+    border: 1px solid $line;
+    border-radius: 999px;
+    color: $main-dark;
+    background: #fff5fa;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  i {
+    color: $main;
+    font-size: 1rem;
+  }
+}
+
 .dialog-result {
   display: flex;
   align-items: center;
@@ -267,19 +295,6 @@ body.dialog-open {
 
   strong {
     color: $main-dark;
-  }
-}
-
-.dialog-stack {
-  margin: 26px 0 0;
-  padding-top: 18px;
-  border-top: 1px solid $line;
-  font-size: 0.9rem;
-  line-height: 1.9;
-
-  strong {
-    margin-right: 8px;
-    color: $ink;
   }
 }
 
