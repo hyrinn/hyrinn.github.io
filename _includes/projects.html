@@ -261,8 +261,7 @@
   <ul>
     <li><strong>데이터</strong> · 원본 모션 529개 기반 편집 샘플 690개</li>
     <li><strong>샘플 구성</strong> · 원본(Source), 정답(Target), 생성(Generated_N) 모션의 렌더링(.png, .mp4), 모션 토큰(.npy), 편집 지시문</li>
-    <li><strong>지시문 유형</strong> · 정지 추가(<code>stay still for 1.0s at the start</code>), 구간 반복(<code>repeat the last 1.0s at the end</code>), 신체 부위 동작 추가(<code>add the body part movement: 'Raise your torso.' in 0.0s-0.5s</code>)</li>
-  </ul>
+    <li><strong>지시문 유형</strong> · 정지 추가, 구간 반복, 신체 부위 동작 추가
   <h4>상세 내용</h4>
   <h5>01. Good / Neg 자동 라벨링</h5>
   <ul>
@@ -285,7 +284,6 @@
   <ul>
     <li>모션 토큰과 텍스트를 함께 사전학습한 T5-base 계열 <strong>GSPretrained-base</strong>의 인코더를 활용했습니다.</li>
     <li>T5 Encoder → Mean Pooling → Linear 층을 거쳐 결과마다 <strong>품질 점수 1개</strong>를 출력했습니다.</li>
-    <li><strong>Pairwise Ranking Loss</strong> <code>−log σ(s_pos − s_neg)</code>로 Positive 점수가 더 높아지도록 학습했습니다.</li>
   </ul>
   <h5>05. 평가</h5>
   <ul>
