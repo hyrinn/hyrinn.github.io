@@ -17,7 +17,7 @@
   }
   #project-chatbot .chatbot-metrics strong {
     color: #d23783;
-    font-size: clamp(1.35rem, 4vw, 2rem);
+    font-size: clamp(1.2rem, 3.6vw, 1.8rem);
     line-height: 1.15;
   }
   #project-chatbot .chatbot-metrics span { font-size: .9rem; }
@@ -27,7 +27,7 @@
     text-align: left;
     border-bottom: 1px solid rgba(128, 128, 128, .3);
   }
-  #project-chatbot .chatbot-gain { color: #d23783; white-space: nowrap; }
+  #project-chatbot .chatbot-gain { color: #d23783; font-size: .9em; white-space: nowrap; }
   #project-chatbot .chatbot-meta { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
   #project-chatbot .chatbot-meta div { display: flex; gap: .4rem; }
   #project-chatbot .chatbot-meta dt { font-weight: 700; white-space: nowrap; }
@@ -53,7 +53,7 @@
     <span class="project-icon project-icon-pink" aria-hidden="true">OCR</span>
     <span class="project-title">MeterOCR</span>
     <span class="project-subtitle">미터기 자동 촬영 및 검침 시스템</span>
-    <span class="project-summary">반복적인 현장 검침을 줄이기 위해 촬영부터 숫자 인식·저장까지 연결했습니다.</span>
+    <span class="project-summary">반복적인 현장 검침을 줄이기 위해 미터기 촬영부터 숫자 인식과 검침값 저장까지 자동화하는 앱을 개발 중입니다.</span>
     <span class="project-tags"><span>Kotlin</span><span>CameraX</span><span>ML Kit</span></span>
     <span class="project-more">상세 보기 <span aria-hidden="true">↗</span></span>
   </button>
@@ -119,20 +119,17 @@
   <h5>02. Reranking 적용</h5>
   <ul>
     <li>검색된 후보 문서와 사용자 질문 간의 관련성을 다시 평가하기 위해 BGE-Reranker 도입</li>
-    <li>관련성이 높은 문서가 상위에 배치되도록 검색 결과 재정렬</li>
     <li>검색 후보 문서 수와 최종 전달 문서 수를 조정하여 검색 구조 개선</li>
   </ul>
   <h5>03. 검색 가중치 최적화</h5>
   <ul>
     <li>BM25와 Vector Search의 가중치를 변경하며 검색 성능 비교 실험 진행</li>
-    <li>Vector 0.65 / BM25 0.35와 Vector 0.5 / BM25 0.5 조합을 최종 비교</li>
     <li>답변 충실도와 Reranker 적용 전후의 성능 개선 폭을 고려하여 0.5 : 0.5 가중치 선정</li>
   </ul>
   <h5>04. RAGAS 기반 성능 평가</h5>
   <ul>
     <li>Faithfulness, Answer Relevancy, Context Precision, Context Recall을 기준으로 성능 평가</li>
     <li>Vector Search, Hybrid Search, Hybrid Search + Reranking 방식별 비교 실험 진행</li>
-    <li>평가 결과를 바탕으로 검색 방식의 한계와 개선 효과 확인</li>
   </ul>
   <h4 id="chatbot-evaluation">성능 개선 결과</h4>
   <div style="overflow-x: auto">
@@ -247,7 +244,8 @@
   <p>선전대학교 국제 여름 프로그램에서 한국인 2명, 싱가포르인 2명, 중국인 2명으로 구성된 6인 팀으로 협업했습니다.</p>
   <h4>프로젝트 요약</h4>
   <p>“처음 1초 동안 멈춰 있기”, “0~0.5초에 상체 들기”처럼 텍스트 지시문으로 편집한 3D 인체 모션이 지시를 제대로 반영했는지 자동으로 판별하는 AI를 개발했습니다. 다국적 팀에서 2주 동안 진행했습니다.</p>
-  <p>생성 모션과 정답 모션의 렌더링 이미지를 비교해 <strong>Good / Neg</strong>를 자동 라벨링했습니다. 모션 토큰을 이해하도록 사전학습된 <strong>T5 인코더(GSPretrained-base)</strong>에 점수 헤드를 붙여 편집 결과의 품질을 점수로 매기는 <strong>Judge 모델</strong>을 학습했습니다.</p>
+  <p>생성 모션과 정답 모션의 렌더링 이미지를 비교해 <strong>Good / Neg</strong>를 자동 라벨링했습니다.</p>
+  <p>모션 토큰을 이해하도록 사전학습된 <strong>T5 인코더(GSPretrained-base)</strong>에 점수 헤드를 붙여 편집 품질을 평가하는 <strong>Judge 모델</strong>을 학습했습니다.</p>
   <h4>담당 역할</h4>
   <ul>
     <li>렌더링 이미지의 MSE 비교를 통한 <strong>Good / Neg 자동 라벨링</strong> 스크립트 구현</li>
@@ -257,7 +255,8 @@
     <li>5회 반복 평가와 95% 신뢰구간 산출, 3D 스켈레톤 시각화</li>
   </ul>
   <h4>프로젝트 개요</h4>
-  <p>텍스트 기반 모션 편집 모델은 같은 지시문에도 여러 결과를 생성합니다. 수백 개의 샘플을 사람이 영상으로 하나씩 확인하면 검수가 병목되는데 이를 줄이기 위해 <strong>1차 라벨링을 자동화</strong>하고, <strong>편집 품질을 점수로 평가하는 모델</strong>을 학습했습니다.</p>
+  <p>텍스트 기반 모션 편집 모델은 같은 지시문에도 여러 결과를 생성합니다. 수백 개의 영상을 하나씩 확인해야 해 검수에 시간이 많이 걸렸습니다.</p>
+  <p>검수 시간을 줄이기 위해 <strong>1차 라벨링을 자동화</strong>하고 <strong>편집 품질을 점수로 평가하는 모델</strong>을 학습했습니다.</p>
   <ul>
     <li><strong>데이터</strong> · 원본 모션 529개 기반 편집 샘플 690개</li>
     <li><strong>샘플 구성</strong> · 원본(Source), 정답(Target), 생성(Generated_N) 모션의 렌더링(.png, .mp4), 모션 토큰(.npy), 편집 지시문</li>

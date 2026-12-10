@@ -7,4 +7,9 @@
   <meta name="description" content="{% if page.description %}{{ page.description | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
 
   <link rel="stylesheet" href="{{ "/assets/css/main.css" | prepend: site.baseurl }}?v={{ site.time | date: '%s' }}">
+  <style>
+    body { word-break: keep-all; overflow-wrap: anywhere; }
+    p, li, .project-summary { text-wrap: pretty; }
+    h1, h2, h3, h4, h5 { text-wrap: balance; }
+  </style>
 </head>
