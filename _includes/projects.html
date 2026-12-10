@@ -1,3 +1,38 @@
+<style>
+  #project-chatbot .chatbot-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: .75rem;
+    padding: 0;
+    list-style: none;
+  }
+  #project-chatbot .chatbot-metrics li {
+    display: grid;
+    gap: .35rem;
+    align-content: start;
+    margin: 0;
+    padding: .9rem;
+    border: 1px solid rgba(210, 55, 131, .25);
+    border-radius: .75rem;
+  }
+  #project-chatbot .chatbot-metrics strong {
+    color: #d23783;
+    font-size: clamp(1.35rem, 4vw, 2rem);
+    line-height: 1.15;
+  }
+  #project-chatbot .chatbot-metrics span { font-size: .9rem; }
+  #project-chatbot table { width: 100%; border-collapse: collapse; }
+  #project-chatbot th, #project-chatbot td {
+    padding: .6rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(128, 128, 128, .3);
+  }
+  #project-chatbot .chatbot-gain { color: #d23783; white-space: nowrap; }
+  #project-chatbot .chatbot-meta { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+  #project-chatbot .chatbot-meta div { display: flex; gap: .4rem; }
+  #project-chatbot .chatbot-meta dt { font-weight: 700; white-space: nowrap; }
+  #project-chatbot .chatbot-meta dd { margin: 0; }
+</style>
 <div class="section-heading">
   <p class="eyebrow">PROJECT CONSTELLATION</p>
   <h2>작은 별 네 개, 하나의 방향</h2>
@@ -7,7 +42,7 @@
   <button class="project-card" type="button" data-project-dialog="project-chatbot" aria-haspopup="dialog">
     <span class="project-number">01 / AI·RAG</span>
     <span class="project-icon" aria-hidden="true">RAG</span>
-    <span class="project-title">다국어 유학생 챗봇</span>
+    <span class="project-title">다국어 유학생 챗봇 (CtrlS)</span>
     <span class="project-subtitle">RAG 기반 학사·학교생활 질의응답</span>
     <span class="project-summary">외국인 유학생이 필요한 정보를 언어 장벽 없이 찾을 수 있도록 돕는 서비스입니다.</span>
     <span class="project-tags"><span>RAG</span><span>BM25</span><span>Reranker</span></span>
@@ -47,17 +82,83 @@
     <p class="eyebrow">PROJECT 01 · AI·RAG</p>
     <button class="dialog-close" type="button" aria-label="상세 보기 닫기">×</button>
   </div>
-  <h3 id="project-chatbot-title">다국어 유학생 챗봇</h3>
-  <p class="dialog-lead">RAG·LLM 기반 외국인 유학생 질의응답 서비스</p>
-  <p>외국인 유학생이 학사 정보와 학교생활 정보를 더 쉽게 찾을 수 있도록 다국어 질의응답 서비스를 개발했습니다. 검색 결과의 관련성과 답변 품질을 평가하며 검색 파이프라인을 개선했습니다.</p>
-  <h4>주요 구현</h4>
+  <h3 id="project-chatbot-title">다국어 유학생 챗봇 (CtrlS)</h3>
+  <p class="dialog-lead">
+    RAG 기반 외국인 유학생 생활·행정 절차 안내 AI 서비스
+    <a href="https://github.com/InternationalStudentRAG-SW" aria-label="CtrlS GitHub">
+      <i class="fa fa-github" aria-hidden="true"></i>
+    </a>
+  </p>
+  <dl class="chatbot-meta">
+    <div><dt>기간</dt><dd>2026.03 ~ 2026.10</dd></div>
+    <div><dt>역할</dt><dd>RAG 검색 파이프라인 개발 및 성능 개선 · 백엔드 개발</dd></div>
+    <div><dt>참여 인원</dt><dd>4명 (컴퓨터공학과 졸업작품)</dd></div>
+  </dl>
+  <h4>프로젝트 요약</h4>
+  <p>외국인 유학생이 학사, 비자, 장학금 등 학교생활에 필요한 정보를 모국어로 확인할 수 있도록 대학 및 공공기관의 공식 문서를 기반으로 다국어 챗봇을 개발했습니다.</p>
+  <p>4인 팀에서 RAG 검색 파이프라인 개발을 담당했으며, BM25와 Vector Search를 결합한 하이브리드 검색, Reranker 적용, 검색 가중치 비교 실험 및 RAGAS 기반 성능 평가를 진행했습니다.</p>
+  <h4>담당 역할</h4>
   <ul>
-    <li>RAG 기반으로 학교 문서에서 근거를 검색해 답변하는 흐름 구성</li>
-    <li>BM25와 Reranker를 활용해 검색 결과를 재정렬하고 관련성 개선</li>
-    <li>RAGAS로 검색·응답 품질을 평가하고 개선 지점을 확인</li>
+    <li>BM25 키워드 검색과 Vector 의미 기반 검색을 결합한 Hybrid Search 구현</li>
+    <li>BM25와 Vector Search의 가중치 조합별 성능 비교 실험 및 최종 가중치 선정</li>
+    <li>BGE-Reranker를 활용한 후보 문서 재정렬 및 검색 품질 개선</li>
+    <li>RAGAS 기반 검색·응답 품질 평가 및 실험 결과 분석</li>
+    <li>RAG 시스템 설계 및 백엔드 AI 모델 연동</li>
+  </ul>
+  <h4>프로젝트 개요</h4>
+  <p>동아대학교 외국인 유학생 41명을 대상으로 설문조사를 진행한 결과, 87.8%가 학교 행정 정보를 찾지 못해 포기한 경험이 있었습니다. 언어 장벽뿐 아니라 여러 홈페이지에 정보가 분산되어 있다는 점도 문제였습니다.</p>
+  <p>이를 해결하기 위해 학교 및 공공기관의 공식 문서에서 필요한 정보를 검색하고, 사용자의 언어에 맞춰 답변을 생성하는 RAG 기반 챗봇을 개발했습니다.</p>
+  <p>저는 그중 사용자 질문에 적합한 문서를 검색하고, 검색 결과의 품질을 개선하는 부분을 담당했습니다.</p>
+  <h4>상세 내용</h4>
+  <h5>01. Hybrid Search 구현</h5>
+  <ul>
+    <li>Vector Search 단독 사용 시 비자 유형이나 특정 행정 용어를 정확하게 구분하지 못하는 문제 확인</li>
+    <li>BM25 키워드 검색을 추가하여 의미 기반 검색과 키워드 기반 검색을 결합</li>
+    <li>Hybrid Search 적용 후 관련성이 낮은 문서가 함께 검색되면서 문맥 정밀도가 하락하는 문제 확인</li>
+  </ul>
+  <h5>02. Reranking 적용</h5>
+  <ul>
+    <li>검색된 후보 문서와 사용자 질문 간의 관련성을 다시 평가하기 위해 BGE-Reranker 도입</li>
+    <li>관련성이 높은 문서가 상위에 배치되도록 검색 결과 재정렬</li>
+    <li>검색 후보 문서 수와 최종 전달 문서 수를 조정하여 검색 구조 개선</li>
+  </ul>
+  <h5>03. 검색 가중치 최적화</h5>
+  <ul>
+    <li>BM25와 Vector Search의 가중치를 변경하며 검색 성능 비교 실험 진행</li>
+    <li>Vector 0.65 / BM25 0.35와 Vector 0.5 / BM25 0.5 조합을 최종 비교</li>
+    <li>답변 충실도와 Reranker 적용 전후의 성능 개선 폭을 고려하여 0.5 : 0.5 가중치 선정</li>
+  </ul>
+  <h5>04. RAGAS 기반 성능 평가</h5>
+  <ul>
+    <li>Faithfulness, Answer Relevancy, Context Precision, Context Recall을 기준으로 성능 평가</li>
+    <li>Vector Search, Hybrid Search, Hybrid Search + Reranking 방식별 비교 실험 진행</li>
+    <li>평가 결과를 바탕으로 검색 방식의 한계와 개선 효과 확인</li>
+  </ul>
+  <h4 id="chatbot-evaluation">성능 개선 결과</h4>
+  <div style="overflow-x: auto">
+    <table aria-labelledby="chatbot-evaluation">
+      <thead><tr><th scope="col">평가 지표</th><th scope="col">Hybrid</th><th scope="col">Hybrid + Rerank</th><th scope="col">개선 폭</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">답변 충실도</th><td>0.853</td><td>0.946</td><td><strong class="chatbot-gain">+9.3%p</strong></td></tr>
+        <tr><th scope="row">답변 관련성</th><td>0.923</td><td>0.944</td><td><strong class="chatbot-gain">+2.1%p</strong></td></tr>
+        <tr><th scope="row">문맥 정밀도</th><td>0.642</td><td>0.849</td><td><strong class="chatbot-gain">+20.7%p</strong></td></tr>
+        <tr><th scope="row">문맥 재현율</th><td>0.761</td><td>0.837</td><td><strong class="chatbot-gain">+7.6%p</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Hybrid Search와 Reranker를 함께 적용한 결과, Vector Search 및 Hybrid Search 단독 사용 대비 4가지 평가지표에서 모두 성능이 향상되었습니다.</p>
+  <h4>프로젝트 성과</h4>
+  <ul class="chatbot-metrics">
+    <li><strong>4.5 / 5.0</strong><span>외국인 유학생 20명 사용성 테스트 평균 만족도</span></li>
+    <li><strong>52.5% → 75.6%</strong><span>Agent RAG 도입 후 복합 질의 정답 포함률</span></li>
+    <li><strong>약 48% 절감</strong><span>동일 문서 기준 GPT 대비 토큰 사용량</span></li>
+  </ul>
+  <ul>
+    <li>다국어 RAG 기반 웹 챗봇 서비스 개발 및 배포</li>
+    <li>동아대학교 국제교류처 컨택 및 서비스 적용 가능성 검토</li>
+    <li>프로젝트 연구 결과를 바탕으로 학술 논문 작성</li>
   </ul>
   <h4>System Architecture</h4>
-
   <figure class="project-architecture">
     <img
       src="/assets/img/RAG-system-architecture.png"
@@ -66,14 +167,19 @@
     >
   </figure>
 
-  <div class="dialog-result"><span>성과</span><strong>Context Precision 0.64 → 0.84</strong></div>
-  <h4>키워드</h4>
-  <ul class="dialog-tech-stack" aria-label="키워드">
+  <h4>기술 스택 및 키워드</h4>
+  <ul class="dialog-tech-stack" aria-label="기술 스택 및 키워드">
+    <li><i class="fa fa-code" aria-hidden="true"></i><span>Python</span></li>
+    <li><i class="fa fa-bolt" aria-hidden="true"></i><span>FastAPI</span></li>
+    <li><i class="fa fa-desktop" aria-hidden="true"></i><span>React</span></li>
+    <li><i class="fa fa-database" aria-hidden="true"></i><span>ChromaDB</span></li>
     <li><i class="fa fa-search" aria-hidden="true"></i><span>RAG</span></li>
     <li><i class="fa fa-comments" aria-hidden="true"></i><span>LLM</span></li>
     <li><i class="fa fa-list-ol" aria-hidden="true"></i><span>BM25</span></li>
-    <li><i class="fa fa-sort" aria-hidden="true"></i><span>Reranker</span></li>
+    <li><i class="fa fa-sort" aria-hidden="true"></i><span>BGE-Reranker</span></li>
     <li><i class="fa fa-check-circle" aria-hidden="true"></i><span>RAGAS</span></li>
+    <li><i class="fa fa-plug" aria-hidden="true"></i><span>OpenAI API</span></li>
+    <li><i class="fa fa-code-fork" aria-hidden="true"></i><span>Git</span></li>
   </ul>
 </dialog>
 <dialog class="project-dialog" id="project-meterocr" aria-labelledby="project-meterocr-title">
