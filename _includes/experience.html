@@ -63,9 +63,9 @@
     <button class="project-card" type="button" data-project-dialog="troubleshooting-displays" aria-haspopup="dialog">
       <span class="project-number">CASE 01 / DISPLAY</span>
       <span class="project-icon" aria-hidden="true">GPU</span>
-      <span class="project-title">관제실 모니터 10대 출력 안정화</span>
+      <span class="project-title">관제실 모니터 8대 출력 안정화</span>
       <span class="project-subtitle">Plant Connect Room · 디스플레이 구성</span>
-      <span class="project-summary">USB–HDMI 어댑터에서 반복되던 끊김을 확인하고, 보유 GPU로 10대 화면을 안정적으로 구성했습니다.</span>
+      <span class="project-summary">USB–HDMI 어댑터에서 반복되던 끊김을 확인하고, 보유 GPU로 8대 화면을 안정적으로 구성했습니다.</span>
       <span class="project-tags"><span>Quadro P2000</span><span>RTX A400</span><span>Active Adapter</span></span>
       <span class="project-more">상세 보기 <span aria-hidden="true">↗</span></span>
     </button>
@@ -78,6 +78,15 @@
       <span class="project-tags"><span>2.0mm Pitch</span><span>Multimeter</span><span>External Switch</span></span>
       <span class="project-more">상세 보기 <span aria-hidden="true">↗</span></span>
     </button>
+    <button class="project-card" type="button" data-project-dialog="troubleshooting-input-switch" aria-haspopup="dialog">
+      <span class="project-number">CASE 03 / DISPLAY INPUT</span>
+      <span class="project-icon project-icon-green" aria-hidden="true">HDMI</span>
+      <span class="project-title">대형 모니터 2대 입력 전환 구성 단순화</span>
+      <span class="project-subtitle">Plant Connect Room · 모니터 입력 설정</span>
+      <span class="project-summary">추가 장비 없이 모니터 외부입력 설정만으로 미니PC와 노트북 화면을 끊김 없이 전환하도록 구성했습니다.</span>
+      <span class="project-tags"><span>DP to HDMI</span><span>HDMI Switch</span><span>Monitor Input Setting</span></span>
+      <span class="project-more">상세 보기 <span aria-hidden="true">↗</span></span>
+    </button>
   </div>
 
   <dialog class="project-dialog" id="troubleshooting-displays" aria-labelledby="troubleshooting-displays-title">
@@ -85,36 +94,38 @@
       <p class="eyebrow">FIELD TROUBLESHOOTING · DISPLAY</p>
       <button class="dialog-close" type="button" aria-label="상세 보기 닫기">×</button>
     </div>
-    <h3 id="troubleshooting-displays-title">관제실 모니터 10대 출력 안정화</h3>
+    <h3 id="troubleshooting-displays-title">관제실 모니터 8대 출력 안정화</h3>
     <p class="dialog-lead">르노코리아 Plant Digitalization 현장실습 · Plant Connect Room</p>
-    <p>기존 장비의 출력 포트가 부족해 일부 TV를 USB–HDMI 어댑터로 연결했고, 해당 화면에서 끊김이 반복됐습니다.</p>
-    <p>타 부서에서 빌린 PC의 반납을 앞두고 보유 장비만으로 모니터 10대를 운영할 수 있도록 출력을 재검토했습니다.</p>
-    <div class="troubleshooting-table-wrap">
-      <table class="troubleshooting-table">
-        <thead>
-          <tr><th scope="col">구분</th><th scope="col">수행 내용</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">원인 분석</th>
-            <td>케이블 연결 상태, BIOS 및 장치 관리자의 GPU 인식 여부, 포트별 출력을 순서대로 점검했습니다. USB–HDMI 연결 화면에서 끊김이 반복되는 것을 확인했습니다.</td>
-          </tr>
-          <tr>
-            <th scope="row">사전 검증</th>
-            <td>대여 PC에서 GPU 단독 장착과 2장 동시 장착 시의 출력을 비교하고, 두 GPU를 함께 사용할 때 정상 출력되는 것을 확인했습니다.</td>
-          </tr>
-          <tr>
-            <th scope="row">55인치 TV 8대</th>
-            <td>기존 Quadro P2000에 4포트 RTX A400을 추가해 GPU당 TV 4대를 연결했습니다. Mini DisplayPort–HDMI 변환에는 액티브 어댑터를 적용했습니다.</td>
-          </tr>
-          <tr>
-            <th scope="row">대형 모니터 2대</th>
-            <td>각 모니터를 미니PC의 DP 포트에 직결하고, Intel Graphics Command Center에서 두 모니터를 하나의 화면으로 구성했습니다.</td>
-          </tr>
-        </tbody>
-      </table>
+    <figure class="project-architecture">
+      <img
+        src="/assets/img/monitor-connection-star.png"
+        alt="모니터 출력 안정화 STAR 요약: 불안정한 출력과 제한된 장비, 기존 인프라 최대 활용, 단계별 원인 검증, 안정적인 화면 출력"
+        loading="lazy"
+      >
+    </figure>
+    <p>USB–HDMI 연결로 끊기던 관제실 모니터 8대를 GPU 직결 구성으로 바꾸고, 본체 2대로 계획하던 구성을 워크스테이션 1대로 줄인 프로젝트입니다.</p>
+    <div class="star-steps">
+      <section class="star-step">
+        <h4 class="star-label"><span class="star-letter" aria-hidden="true">S</span>Situation<small>상황</small></h4>
+        <p>관제실 모니터 8대를 운영하는 데 기존 장비 출력 포트가 부족해, 일부 모니터를 USB–HDMI 어댑터로 연결해 쓰고 있었습니다. 이 화면들에서 끊김 현상이 반복됐고 또 8대를 모두 출력하려면 본체 2대가 필요하다고 보고 다른 부서의 PC를 빌려 쓰고 있었는데, 이 대여 PC도 반납 시점이 정해져 있었습니다.</p>
+      </section>
+      <section class="star-step">
+        <h4 class="star-label"><span class="star-letter" aria-hidden="true">T</span>Task<small>과제</small></h4>
+        <p>대여 PC 없이 보유한 워크스테이션으로 관제실 모니터 8대를 끊김 없이 출력해야 했습니다.</p>
+      </section>
+      <section class="star-step">
+        <h4 class="star-label"><span class="star-letter" aria-hidden="true">A</span>Action<small>행동</small></h4>
+        <ul>
+          <li><strong>원인 분석:</strong> 케이블 연결 상태, BIOS와 장치 관리자의 GPU 인식 여부, 포트별 출력을 순서대로 점검했습니다. 그 결과 USB–HDMI로 연결한 화면에서만 끊김이 반복되는 것을 확인했고, 그래픽카드 포트에 직접 연결하면 끊김이 사라지는 것을 확인했습니다.</li>
+          <li><strong>사전 검증:</strong> 대여 PC에서 GPU를 1장만 장착했을 때와 2장을 함께 장착했을 때의 출력을 비교했습니다. 두 GPU가 동시에 정상 출력되는 것을 확인해, 본체 1대로도 8대를 운영할 수 있다고 판단했습니다.</li>
+          <li><strong>GPU 직결 구성:</strong> 기존 Quadro P2000에 4포트 RTX A400을 추가해 GPU당 TV 4대씩, 8대 모두 그래픽카드에 직접 연결했습니다. Mini DisplayPort–HDMI 변환에는 액티브 어댑터를 적용했습니다.</li>
+        </ul>
+      </section>
+      <section class="star-step star-step-result">
+        <h4 class="star-label"><span class="star-letter" aria-hidden="true">R</span>Result<small>결과</small></h4>
+        <p><strong>USB–HDMI 연결을 없애 8대 화면의 끊김을 해결하고, 본체 2대로 계획하던 구성을 워크스테이션 1대로 줄여 대여 PC 없이 관제실을 운영할 수 있게 했습니다.</strong></p>
+      </section>
     </div>
-    <div class="dialog-result"><span>결과</span><strong>기존 워크스테이션과 미니PC만으로 10대 화면을 끊김 없이 출력해, 대여 PC 없이 관제실을 운영할 수 있게 했습니다.</strong></div>
   </dialog>
 
   <dialog class="project-dialog" id="troubleshooting-power-switch" aria-labelledby="troubleshooting-power-switch-title">
@@ -124,14 +135,67 @@
     </div>
     <h3 id="troubleshooting-power-switch-title">HP 워크스테이션 외부 전원 스위치 연결</h3>
     <p class="dialog-lead">르노코리아 Plant Digitalization 현장실습 · Plant Connect Room</p>
-    <p>HP 워크스테이션을 본체 밖에서 켤 외부 스위치가 필요했지만 바로 연결할 수 있는 배선이 없었습니다.</p>
-    <p>기존 전면 전원 버튼 배선에서 연결 지점을 찾아야 했습니다. 단자에 맞는 2.0mm 피치 암형 커넥터 케이블을 구하기 어려워, 확보한 케이블로 연결할 방법도 필요했습니다.</p>
-    <h4>연결 지점 확인 및 접속부 맞춤</h4>
-    <ul>
-      <li>멀티미터로 기존 전면 전원 버튼 배선을 확인해 외부 스위치를 연결할 접점을 식별</li>
-      <li>확보한 케이블을 끼웠을 때 접속부가 헐거워, 외측에 테이프를 감아 두께를 보완한 뒤 단자에 끼워 고정</li>
-    </ul>
-    <div class="dialog-result"><span>결과</span><strong>본체 밖에서도 워크스테이션 전원을 켤 수 있도록 구성</strong></div>
+    <p>바로 연결할 배선이 없던 HP 워크스테이션에, 기존 전면 전원 버튼 배선을 활용해 외부 전원 스위치를 연결한 작업입니다.</p>
+    <div class="star-steps">
+      <section class="star-step">
+        <h4 class="star-label"><span class="star-letter" aria-hidden="true">S</span>Situation<small>상황</small></h4>
+        <p>HP 워크스테이션을 본체 밖에서 켤 외부 스위치가 필요했지만, 바로 연결할 수 있는 배선이 없었습니다. 게다가 단자에 맞는 2.0mm 피치 암형 커넥터 케이블은 구하기 어려웠습니다.</p>
+      </section>
+      <section class="star-step">
+        <h4 class="star-label"><span class="star-letter" aria-hidden="true">T</span>Task<small>과제</small></h4>
+        <p>기존 전면 전원 버튼 배선에서 외부 스위치를 연결할 지점을 찾고, 구할 수 있는 케이블로 안정적으로 연결해야 했습니다.</p>
+      </section>
+      <section class="star-step">
+        <h4 class="star-label"><span class="star-letter" aria-hidden="true">A</span>Action<small>행동</small></h4>
+        <ul>
+          <li><strong>연결 지점 확인:</strong> 멀티미터로 기존 전면 전원 버튼 배선을 측정해, 외부 스위치를 연결할 접점을 찾았습니다.</li>
+          <li><strong>접속부 맞춤:</strong> 구한 케이블을 단자에 끼우니 접속부가 헐거웠습니다. 그래서 케이블 바깥쪽에 테이프를 감아 두께를 맞춘 뒤 단자에 끼워 고정했습니다.</li>
+        </ul>
+      </section>
+      <section class="star-step star-step-result">
+        <h4 class="star-label"><span class="star-letter" aria-hidden="true">R</span>Result<small>결과</small></h4>
+        <p><strong>규격에 맞는 커넥터 없이도 기존 배선을 활용해, 본체 밖에서 워크스테이션 전원을 켤 수 있게 했습니다.</strong></p>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="project-dialog" id="troubleshooting-input-switch" aria-labelledby="troubleshooting-input-switch-title">
+    <div class="dialog-top">
+      <p class="eyebrow">FIELD TROUBLESHOOTING · DISPLAY INPUT</p>
+      <button class="dialog-close" type="button" aria-label="상세 보기 닫기">×</button>
+    </div>
+    <h3 id="troubleshooting-input-switch-title">대형 모니터 2대 입력 전환 구성 단순화</h3>
+    <p class="dialog-lead">르노코리아 Plant Digitalization 현장실습 · Plant Connect Room</p>
+    <figure class="project-architecture">
+      <img
+        src="/assets/img/display-input-switching-star.png"
+        alt="디스플레이 입력 전환 단순화 STAR 요약: 불안정한 출력, DP/HDMI 전환, 추가 장비 없이 디스플레이 설정, 안정적인 출력"
+        loading="lazy"
+      >
+    </figure>
+    <div class="star-steps">
+      <section class="star-step">
+        <h4 class="star-label"><span class="star-letter" aria-hidden="true">S</span>Situation<small>상황</small></h4>
+        <p>미니PC는 DP 케이블 2개로 S-Box 2대에 연결되어 대형 모니터 2대에 화면을 출력하고 있었습니다. 회의와 발표 때 노트북 화면도 띄울 수 있도록 HDMI 스위치를 추가했는데, DP로 출력되던 미니PC를 HDMI 스위치에 연결하려고 DP to HDMI 케이블을 쓰자 화면 연결이 반복해서 끊기는 문제가 발생했습니다.</p>
+      </section>
+      <section class="star-step">
+        <h4 class="star-label"><span class="star-letter" aria-hidden="true">T</span>Task<small>과제</small></h4>
+        <p>원하는 화면 구성은 다음과 같았습니다.</p>
+        <ol>
+          <li>평상시에는 미니PC 화면을 대형 모니터 2대에 꽉 차게 출력합니다.</li>
+          <li>노트북 선을 연결하면 한쪽 모니터에 노트북 화면을, 다른 한쪽에는 미니PC 화면을 출력합니다.</li>
+        </ol>
+      </section>
+      <section class="star-step">
+        <h4 class="star-label"><span class="star-letter" aria-hidden="true">A</span>Action<small>행동</small></h4>
+        <p>당시에는 HDMI 스위치로 화면을 전환할 때 해상도와 디스플레이를 잘 인식하도록 EDID 스위치를 새로 구매하거나, 도킹 스테이션 같은 장비를 추가하는 방향으로 검토 중이었습니다.</p>
+        <p>하지만 장비를 더 붙일수록 변환 구간이 늘어나 끊김 원인도 함께 늘어난다고 생각해, 모니터 자체 기능으로 전환할 수 있는지를 먼저 확인했습니다. 모니터 디스플레이 설정에서 노트북을 연결할 HDMI 포트를 외부입력으로 미리 지정해 두니, 노트북 케이블을 꽂으면 노트북 화면으로, 빼면 미니PC 화면으로 자동 전환되는 것을 확인했습니다.</p>
+      </section>
+      <section class="star-step star-step-result">
+        <h4 class="star-label"><span class="star-letter" aria-hidden="true">R</span>Result<small>결과</small></h4>
+        <p><strong>추가 장비 구매 없이 모니터 디스플레이 설정만 바꿔, 케이블을 꽂고 빼는 것만으로 미니PC와 노트북 화면을 끊김 없이 전환할 수 있게 해결했습니다.</strong></p>
+      </section>
+    </div>
   </dialog>
 </div>
 <div class="recognition">
