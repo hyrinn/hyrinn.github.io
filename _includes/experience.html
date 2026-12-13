@@ -53,6 +53,20 @@
     </div>
   </article>
 </div>
+<style>
+  .troubleshooting .troubleshooting-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 860px;
+    margin-inline: auto;
+  }
+  @media (max-width: 640px) {
+    .troubleshooting .troubleshooting-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .troubleshooting .troubleshooting-grid::before { display: none; }
+  }
+</style>
 <div class="troubleshooting">
   <div class="section-heading">
     <p class="eyebrow">FIELD TROUBLESHOOTING</p>
